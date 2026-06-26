@@ -1,13 +1,2270 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лес Племён Котов — Приключение</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Kelly+Slab&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================
+   VARIABLES & DESIGN SYSTEM
+   ========================================== */
+:root {
+  --font-sans: "Comfortaa", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Kelly Slab", cursive, Georgia, serif;
+  
+  --bg-color: #050d06;
+  --bg-gradient: radial-gradient(circle at center, #0a1b0d 0%, #030804 100%);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  
+  --amber: #f59e0b;
+  --amber-hover: #d97706;
+  --amber-glow: rgba(245, 158, 11, 0.4);
+  
+  --emerald: #10b981;
+  --emerald-bg: rgba(16, 185, 129, 0.1);
+  --cyan: #06b6d4;
+  --purple: #8b5cf6;
+  
+  --border-color: rgba(16, 185, 129, 0.15);
+  --card-bg: rgba(10, 27, 13, 0.6);
+  --card-bg-deep: rgba(6, 18, 9, 0.85);
+}
 
+/* ==========================================
+   RESET & GLOBAL LAYOUT
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030804;
+}
+::-webkit-scrollbar-thumb {
+  background: #103417;
+  border-radius: 3px;
+}
+
+/* ==========================================
+   CONTAINER & LAYOUT
+   ========================================== */
+.game-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-height: 700px) {
+  .game-container {
+    min-height: 85vh;
+    border-radius: 24px;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    background-color: rgba(5, 13, 6, 0.8);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    margin: 40px 0;
+  }
+}
+
+/* ==========================================
+   HEADER & FOOTER
+   ========================================== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+  margin-bottom: 20px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sparkles-icon {
+  width: 20px;
+  height: 20px;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 0.1rem;
+  color: #fef08a;
+}
+
+.sound-btn {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: var(--amber);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.sound-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--amber);
+}
+
+.sound-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.game-footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #4b5c4d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(16, 185, 129, 0.08);
+}
+
+.heart-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ==========================================
+   SCREENS (Viewport Management)
+   ========================================== */
+.screen-viewport {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ==========================================
+   TYPOGRAPHY & UTILITIES
+   ========================================== */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.amber-highlight {
+  color: var(--amber);
+  font-weight: bold;
+}
+
+/* Colors for map tags and badges */
+.text-emerald { color: var(--emerald); }
+.text-cyan { color: var(--cyan); }
+.text-amber { color: var(--amber); }
+.text-purple { color: var(--purple); }
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0c0a09;
+}
+
+.btn-amber:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(245, 158, 11, 0.25);
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.btn-amber:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-amber:disabled {
+  background: rgba(16, 30, 19, 0.6);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  color: rgba(16, 185, 129, 0.25);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  color: #06150b;
+}
+
+.btn-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(16, 185, 129, 0.25);
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+}
+
+.btn-red-outline {
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.btn-red-outline:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+}
+
+.py-sm {
+  padding: 10px 16px;
+  font-size: 0.8rem;
+}
+
+/* ==========================================
+   CARDS & CONTAINERS
+   ========================================== */
+.card {
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.bg-glass {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bg-glass-deep {
+  background-color: var(--card-bg-deep);
+  backdrop-filter: blur(12px);
+}
+
+.description-text {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+/* ==========================================
+   1. START SCREEN ELEMENTS
+   ========================================== */
+.intro-group {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.avatar-holder {
+  display: inline-flex;
+  padding: 14px;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.compass-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.main-title {
+  font-size: 2rem;
+  color: #fef08a;
+  letter-spacing: 0.05rem;
+}
+
+.subtitle {
+  color: var(--emerald);
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* Registration Form */
+.registration-panel, .save-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: var(--emerald);
+  letter-spacing: 0.1em;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #105a22;
+  display: flex;
+  align-items: center;
+}
+
+.user-icon {
+  width: 20px;
+  height: 20px;
+}
+
+#player_name_input {
+  width: 100%;
+  background-color: rgba(6, 18, 9, 0.65);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 12px;
+  padding: 14px 14px 14px 44px;
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: bold;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#player_name_input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+}
+
+/* Save Game Panel */
+.save-panel {
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: left;
+}
+
+.panel-tag {
+  font-size: 0.65rem;
+  color: var(--amber);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.save-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.save-badge {
+  background: rgba(16, 185, 129, 0.15);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fbbf24;
+}
+
+.save-badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.save-text h4 {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #fef08a;
+}
+
+.save-text p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.panel-buttons {
+  display: grid;
+  grid-template-cols: 2.5fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ==========================================
+   2. PERSONALITY TEST SCREEN ELEMENTS
+   ========================================== */
+.progress-bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: var(--emerald);
+  letter-spacing: 0.08em;
+}
+
+.progress-fraction {
+  color: var(--amber);
+  background-color: rgba(245, 158, 11, 0.1);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: monospace;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(6, 18, 9, 0.6);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald) 0%, var(--amber) 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.question-card {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+}
+
+.question-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #fef08a;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  background-color: rgba(10, 27, 13, 0.45);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+  background-color: rgba(245, 158, 11, 0.08);
+  border-color: var(--amber);
+}
+
+.option-btn:active {
+  transform: scale(0.99);
+}
+
+.option-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(16, 35, 20, 0.5);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: bold;
+  font-size: 0.75rem;
+  color: var(--amber);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.option-btn:hover .option-badge {
+  border-color: var(--amber);
+  background: rgba(245, 158, 11, 0.2);
+}
+
+/* ==========================================
+   3. REVEAL SCREEN ELEMENTS
+   ========================================== */
+.reveal-header {
+  text-align: center;
+}
+
+.reveal-tag {
+  font-size: 0.65rem;
+  color: var(--amber);
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+.reveal-title {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+}
+
+.reveal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 20px;
+  gap: 12px;
+  background-position: bottom right;
+  background-repeat: no-repeat;
+}
+
+.reveal-icon-container {
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+
+.reveal-icon-container svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+
+.border-glow {
+  box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.25);
+}
+
+.tribe-title {
+  font-size: 1.4rem;
+  color: #fff;
+  letter-spacing: 0.05rem;
+}
+
+.tribe-motto {
+  font-size: 0.75rem;
+  color: #fde047;
+  letter-spacing: 0.05em;
+  margin-top: -6px;
+}
+
+.tribe-description {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-top: 6px;
+}
+
+.traits-section {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 14px;
+  margin-top: 6px;
+}
+
+.traits-title {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #fef08a;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.traits-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.traits-list span {
+  font-size: 0.7rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.footer-note {
+  font-size: 0.65rem;
+  color: #556c58;
+  margin-top: 6px;
+}
+
+/* Faction Card gradients & styles */
+.card-forest {
+  background: linear-gradient(180deg, rgba(6, 40, 19, 0.7) 0%, rgba(3, 16, 8, 0.9) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--emerald);
+  box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.25);
+}
+
+.card-river {
+  background: linear-gradient(180deg, rgba(8, 38, 45, 0.7) 0%, rgba(4, 15, 18, 0.9) 100%);
+  border-color: rgba(6, 182, 212, 0.3);
+  color: var(--cyan);
+  box-shadow: 0 10px 30px -5px rgba(6, 182, 212, 0.25);
+}
+
+.card-wind {
+  background: linear-gradient(180deg, rgba(45, 32, 8, 0.7) 0%, rgba(18, 13, 4, 0.9) 100%);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--amber);
+  box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.25);
+}
+
+.card-shadow {
+  background: linear-gradient(180deg, rgba(30, 16, 48, 0.7) 0%, rgba(12, 6, 20, 0.9) 100%);
+  border-color: rgba(139, 92, 246, 0.3);
+  color: var(--purple);
+  box-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.25);
+}
+
+/* ==========================================
+   4. WORLD MAP SCREEN ELEMENTS
+   ========================================== */
+.stats-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stats-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--amber);
+  font-weight: bold;
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stats-identity h3 {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.widget-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.widget-tribe-badge {
+  font-size: 0.55rem;
+  font-weight: bold;
+  background-color: rgba(0,0,0,0.3);
+  border: 1px solid currentColor;
+  padding: 1px 4px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.widget-level-text {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+}
+
+.stats-level-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats-level-badge span {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fef08a;
+}
+
+.award-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.xp-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.xp-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.55rem;
+  color: var(--text-muted);
+}
+
+.xp-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 3px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background-color: var(--amber);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Map Header */
+.map-header {
+  text-align: center;
+}
+
+.map-header h2 {
+  font-size: 0.95rem;
+  color: #fef08a;
+}
+
+.map-header p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Map grid of DIVs */
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.map-zone {
+  position: relative;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  background-color: rgba(10, 27, 13, 0.35);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 94px;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-zone:hover {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.map-zone.active {
+  border-color: var(--amber);
+  background-color: rgba(245, 158, 11, 0.06);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.06);
+}
+
+.zone-icon-box {
+  background-color: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.zone-icon-box svg {
+  width: 14px;
+  height: 14px;
+}
+
+.zone-labels {
+  margin-top: 8px;
+  z-index: 2;
+}
+
+.zone-title {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.zone-subtitle {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.camp-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.5rem;
+  background-color: var(--emerald);
+  color: #06150b;
+  font-weight: bold;
+  padding: 1px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Zone Info Panel Details */
+.zone-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  margin-top: 4px;
+}
+
+.zone-info-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-pin-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--amber);
+}
+
+.zone-info-header h3 {
+  font-size: 0.85rem;
+  color: #fef08a;
+  font-weight: bold;
+}
+
+.info-zone-tag {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.info-zone-desc {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+/* ==========================================
+   5. QUEST ACTIVE SCREEN ELEMENTS
+   ========================================== */
+.quest-header {
+  text-align: center;
+}
+
+.quest-tag {
+  font-size: 0.6rem;
+  font-weight: bold;
+  color: var(--emerald);
+  letter-spacing: 0.1em;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.mt-sm {
+  margin-top: 8px;
+}
+
+.quest-title {
+  font-size: 1.15rem;
+  color: #fef08a;
+}
+
+.quest-card-desc {
+  padding: 16px;
+}
+
+.quest-card-desc p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.choices-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choices-title {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+
+.choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-btn {
+  background-color: rgba(10, 27, 13, 0.45);
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.choice-btn:hover {
+  background-color: rgba(245, 158, 11, 0.06);
+  border-color: var(--amber);
+}
+
+.choice-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   6. QUEST OUTCOME SCREEN ELEMENTS
+   ========================================== */
+.outcome-icon-box {
+  width: 58px;
+  height: 58px;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.check-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.outcome-header {
+  text-align: center;
+}
+
+.outcome-tag {
+  font-size: 0.6rem;
+  color: var(--emerald);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.outcome-header h2 {
+  font-size: 1.1rem;
+  color: #fef08a;
+  margin-top: 4px;
+}
+
+.outcome-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.outcome-card-content p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.reward-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.reward-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.reward-pill {
+  background-color: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+/* Level Up Badge inside outcomes */
+.level-up-badge {
+  background: linear-gradient(135deg, rgba(45, 32, 8, 0.6) 0%, rgba(18, 13, 4, 0.85) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.1);
+}
+
+.sparkles-icon-big {
+  width: 28px;
+  height: 28px;
+  color: #fbbf24;
+  animation: pulse-glow 1.5s infinite ease-in-out;
+}
+
+.level-up-badge h3 {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #fbbf24;
+  letter-spacing: 0.05em;
+}
+
+.level-up-badge p {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4)); }
+}
+  </style>
+</head>
+<body>
+  <div class="game-container" id="game_container">
+    
+    <!-- HEADER BAR -->
+    <header class="game-header">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sparkles-icon"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+        <span class="logo-text">ЛЕС ПЛЕМЕН</span>
+      </div>
+      <button class="sound-btn" id="sound_toggle_btn" title="Включить/выключить звук">
+        <!-- Sound On Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon-on"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+    </header>
+
+    <!-- VIEWPORT FOR SCREENS -->
+    <main class="screen-viewport" id="screen_viewport">
+
+      <!-- 1. START SCREEN -->
+      <section class="screen active" id="start_screen">
+        <div class="intro-group animate-float">
+          <div class="avatar-holder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5" class="compass-icon"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <h1 class="main-title font-display">ЛЕС ПЛЕМЁН КОТОВ</h1>
+          <p class="subtitle">Приключение ждёт тебя!</p>
+        </div>
+
+        <div class="card bg-glass">
+          <p class="description-text">
+            Готов ли ты оставить жизнь обычного домашнего питомца и стать настоящим Лесным Воителем? Пройди тест личности, обрети своё племя и начни исследовать дикие земли!
+          </p>
+
+          <!-- Continued Game Panel (Hidden by default, shown via JS if save exists) -->
+          <div class="save-panel hidden" id="save_panel">
+            <p class="panel-tag">ТВОЯ ЛЕСНАЯ ИСТОРИЯ:</p>
+            <div class="save-profile">
+              <div class="save-badge" id="save_badge_icon"></div>
+              <div class="save-text">
+                <h4 id="save_player_name">Огнегрив</h4>
+                <p id="save_player_details">Грозовое Племя • 1 Уровень</p>
+              </div>
+            </div>
+            <div class="panel-buttons">
+              <button class="btn btn-amber py-sm" id="continue_btn">Продолжить путь</button>
+              <button class="btn btn-red-outline py-sm" id="reset_btn">Заново</button>
+            </div>
+          </div>
+
+          <!-- Name Registration Panel (Shown if no save exists) -->
+          <div class="registration-panel" id="registration_panel">
+            <label class="input-label">ИМЯ ТВОЕГО КОТА:</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="user-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" id="player_name_input" maxlength="15" placeholder="Например: Огнегрив...">
+            </div>
+            <button class="btn btn-amber w-full" id="start_journey_btn" disabled>Начать путь</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PERSONALITY TEST SCREEN -->
+      <section class="screen" id="test_screen">
+        <div class="progress-bar-header">
+          <span class="progress-title">ТЕСТ ЛИЧНОСТИ</span>
+          <span class="progress-fraction" id="test_progress_text">1 из 5</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="test_progress_fill" style="width: 20%;"></div>
+        </div>
+
+        <div class="card bg-glass question-card">
+          <h2 class="question-text text-center" id="question_text">Вопрос загружается...</h2>
+        </div>
+
+        <div class="options-list" id="test_options_container">
+          <!-- Options injected dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- 3. TRIBE REVEAL SCREEN -->
+      <section class="screen" id="reveal_screen">
+        <div class="reveal-header">
+          <p class="reveal-tag">ЗВЁЗДНОЕ ПРЕДСКАЗАНИЕ СБЫЛОСЬ!</p>
+          <h1 class="reveal-title">Твоё истинное племя:</h1>
+        </div>
+
+        <div class="card reveal-card border-glow" id="reveal_tribe_card">
+          <div class="reveal-icon-container" id="reveal_tribe_icon_holder">
+            <!-- Icon injected by JS -->
+          </div>
+          <h2 class="tribe-title font-display uppercase" id="reveal_tribe_name">Грозовое племя</h2>
+          <p class="tribe-motto italic" id="reveal_tribe_motto">« Сила, честь, защита »</p>
+          <p class="tribe-description" id="reveal_tribe_desc">Описание племени...</p>
+
+          <div class="traits-section">
+            <p class="traits-title">УНИКАЛЬНЫЕ ТАЛАНТЫ ВОИНА:</p>
+            <div class="traits-list" id="reveal_tribe_abilities">
+              <!-- Abilities injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn btn-amber w-full" id="enter_camp_btn">Войти в лагерь племени</button>
+          <p class="footer-note" id="reveal_footer_note">Предки благословили твой выбор!</p>
+        </div>
+      </section>
+
+      <!-- 4. WORLD MAP SCREEN -->
+      <section class="screen" id="map_screen">
+        <!-- Player Stats Widget -->
+        <div class="card bg-glass stats-widget">
+          <div class="stats-header">
+            <div class="stats-profile">
+              <div class="stats-avatar" id="player_avatar_letters">ОГ</div>
+              <div class="stats-identity">
+                <h3 id="widget_player_name">Огнегрив</h3>
+                <div class="widget-row">
+                  <span class="widget-tribe-badge" id="widget_player_tribe">Грозовое Племя</span>
+                  <span class="widget-level-text" id="widget_player_level_text">Уровень 1</span>
+                </div>
+              </div>
+            </div>
+            <div class="stats-level-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" class="award-icon"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span id="widget_level_num">1 Ур.</span>
+            </div>
+          </div>
+
+          <!-- XP bar -->
+          <div class="xp-bar-group">
+            <div class="xp-info">
+              <span>Опыт воителя:</span>
+              <span id="widget_xp_text" class="amber-highlight">0 / 3 XP до уровня</span>
+            </div>
+            <div class="xp-track">
+              <div class="xp-fill" id="widget_xp_fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-header">
+          <h2>Карта Лесных Земель</h2>
+          <p>Выбери территорию для патрулирования и квестов</p>
+        </div>
+
+        <!-- 4 Grid Territories -->
+        <div class="map-grid" id="map_grid">
+          <button class="map-zone" id="zone_btn_forest" data-zone="forest">
+            <div class="zone-icon-box text-emerald">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Грозовой Лес</h4>
+              <p class="zone-subtitle">Грозовое Племя</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_forest">Твой дом</span>
+          </button>
+
+          <button class="map-zone" id="zone_btn_river" data-zone="river">
+            <div class="zone-icon-box text-cyan">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Речная Долина</h4>
+              <p class="zone-subtitle">Речное Племя</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_river">Твой дом</span>
+          </button>
+
+          <button class="map-zone" id="zone_btn_wind" data-zone="wind">
+            <div class="zone-icon-box text-amber">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 12.3A3.5 3.5 0 1 0 18 9H2"/><path d="M10.8 4.6A1.5 1.5 0 1 0 11 3H2"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Ветреная Пустошь</h4>
+              <p class="zone-subtitle">Племя Ветра</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_wind">Твой дом</span>
+          </button>
+
+          <button class="map-zone" id="zone_btn_shadow" data-zone="shadow">
+            <div class="zone-icon-box text-purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Тенистые Топи</h4>
+              <p class="zone-subtitle">Племя Теней</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_shadow">Твой дом</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Selected Zone Detail Panel -->
+        <div class="card bg-glass zone-info-panel" id="zone_info_panel">
+          <div class="zone-info-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" class="map-pin-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <h3 id="info_zone_title">Грозовой Лес</h3>
+            <span class="info-zone-tag" id="info_zone_relation">(Твой родной дом)</span>
+          </div>
+          <p class="info-zone-desc" id="info_zone_desc">Описание выбранной территории...</p>
+          <button class="btn btn-amber w-full" id="start_quest_btn">Отправиться на квест (+1 XP)</button>
+        </div>
+      </section>
+
+      <!-- 5. QUEST ACTIVE SCREEN -->
+      <section class="screen" id="quest_screen">
+        <div class="quest-header">
+          <span class="quest-tag" id="active_quest_zone_tag">ПАТРУЛИРОВАНИЕ: ГРОЗОВОЙ ЛЕС</span>
+          <h1 class="quest-title mt-sm" id="active_quest_title">Затерянный котёнок</h1>
+        </div>
+
+        <div class="card bg-glass-deep quest-card-desc">
+          <p id="active_quest_desc">Описание квеста и ситуации...</p>
+        </div>
+
+        <div class="choices-block">
+          <p class="choices-title">КАКОЕ РЕШЕНИЕ ТЫ ПРИМЕШЬ?</p>
+          <div class="choices-list" id="active_quest_choices_container">
+            <!-- Choice buttons injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. QUEST OUTCOME SCREEN -->
+      <section class="screen" id="outcome_screen">
+        <div class="outcome-icon-box animate-float">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="check-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+
+        <div class="outcome-header">
+          <p class="outcome-tag">КВЕСТ УСПЕШНО ЗАВЕРШЁН!</p>
+          <h2>Результат патрулирования</h2>
+        </div>
+
+        <div class="card bg-glass outcome-card-content">
+          <p id="outcome_result_text">Вы спасли лесных обитателей...</p>
+          <div class="reward-box">
+            <span class="reward-label">Награда:</span>
+            <span class="reward-pill">✨ +1 XP</span>
+          </div>
+        </div>
+
+        <!-- Level Up congratulations (Hidden by default, shown via JS) -->
+        <div class="card level-up-badge hidden" id="level_up_congrats">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" class="sparkles-icon-big"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+          <h3>НОВЫЙ УРОВЕНЬ ВОИТЕЛЯ!</h3>
+          <p id="level_up_desc">Твоя мудрость и сила выросли! Теперь ты воитель 2 уровня!</p>
+        </div>
+
+        <button class="btn btn-emerald w-full" id="finish_quest_btn">Вернуться к карте лесов</button>
+      </section>
+
+    </main>
+
+    <!-- FOOTER SIGNATURE -->
+    <footer class="game-footer" id="game_footer">
+      <span>Сделано с любовью</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2" class="heart-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>для юных Воителей</span>
+    </footer>
+
+  </div>
+
+  <script>
+// ==========================================
+// CONSTANT GAME DATA
+// ==========================================
+
+const TRIBES = {
+  forest: {
+    id: 'forest',
+    name: 'Грозовое Племя (Лес)',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    colorClass: 'text-emerald',
+    motto: 'Сила, честь, защита слабых',
+    description: 'Благородные и отважные коты лесной чащи. Вы славитесь своей верностью Воинскому закону, невероятной силой духа и готовностью защищать свои границы и соплеменников до последнего вздоха!',
+    territoryName: 'Грозовой Лес',
+    territoryDesc: 'Густая дубовая чаща, наполненная запахами дичи, скрытыми тропами и величественными деревьями. Здесь тренируются самые сильные и стойкие воители.',
+    abilities: ['Храброе сердце', 'Охота в лесной чаше', 'Защитный барьер']
+  },
+  river: {
+    id: 'river',
+    name: 'Речное Племя (Река)',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M2 6c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>`,
+    colorClass: 'text-cyan',
+    motto: 'Мудрость, спокойствие, гармония',
+    description: 'Умные, ловкие и миролюбивые коты. Вы обожаете воду, прекрасно плаваете и ловите рыбу. Ваше спокойствие невозможно поколебать, а ваша мудрость служит маяком для других племён.',
+    territoryName: 'Речная Долина',
+    territoryDesc: 'Журчащие ручьи, широкая река с серебристой рыбой и мягкие песчаные отмели. Здесь царят умиротворение и прохлада даже в самый жаркий сезон.',
+    abilities: ['Водный баланс', 'Рыболовное мастерство', 'Глубокая интуиция']
+  },
+  wind: {
+    id: 'wind',
+    name: 'Племя Ветра (Поля)',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 12.3A3.5 3.5 0 1 0 18 9H2"/><path d="M10.8 4.6A1.5 1.5 0 1 0 11 3H2"/></svg>`,
+    colorClass: 'text-amber',
+    motto: 'Свобода, скорость, выносливость',
+    description: 'Самые быстрые и выносливые коты пустошей. Вы живёте под открытым небом, засыпая со звёздами. Свободный ветер — ваш верный спутник, а скорость бега позволяет скрыться от любой угрозы.',
+    territoryName: 'Ветреная Пустошь',
+    territoryDesc: 'Огромные открытые луга, где трава колышется волнами, а над головой сияет бескрайнее небо. Здесь чувствуется настоящий дух свободы и скорости.',
+    abilities: ['Скорость ветра', 'Сверхчувствительный слух', 'Ловкий маневр']
+  },
+  shadow: {
+    id: 'shadow',
+    name: 'Племя Теней (Тени)',
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+    colorClass: 'text-purple',
+    motto: 'Стратегия, скрытность, проницательность',
+    description: 'Загадочные, хитрые и проницательные коты ночи. Вы умеете сливаться с тенями, бесшумно выслеживать и выстраивать идеальные планы. Ваша сила — в умении видеть то, что скрыто от чужих глаз.',
+    territoryName: 'Тенистые Топи',
+    territoryDesc: 'Таинственные тенистые болота и густые заросли папоротника. Здесь туман хранит древние секреты, а ночные звуки помогают скрытным тренировкам.',
+    abilities: ['Слияние с тенью', 'Острый ночной взор', 'Тайный план']
+  }
+};
+
+const QUESTIONS = [
+  {
+    text: 'Твой патруль встретил чужого одинокого кота на границе. Что ты сделаешь?',
+    options: [
+      { text: 'Встану в защитную позу и грозно велю уходить! Это наша земля.', scores: { forest: 2, wind: 1 } },
+      { text: 'Вежливо спрошу, нужна ли помощь, и мирно провожу к выходу.', scores: { river: 2, forest: 1 } },
+      { text: 'Быстро взбегу на холм, чтобы оценить обстановку и позвать подмогу.', scores: { wind: 2, shadow: 1 } },
+      { text: 'Бесшумно укроюсь в зарослях папоротника и понаблюдаю за его целями.', scores: { shadow: 2, river: 1 } }
+    ]
+  },
+  {
+    text: 'Какое время суток тебе больше всего по душе для лесной прогулки?',
+    options: [
+      { text: 'Солнечный тёплый полдень — всё отлично видно, тепло и безопасно.', scores: { forest: 2, river: 1 } },
+      { text: 'Прохладный тихий закат у журчащей реки под пение сверчков.', scores: { river: 2, shadow: 1 } },
+      { text: 'Свежее туманное утро, когда роса блестит на траве и дует вольный ветер.', scores: { wind: 2, forest: 1 } },
+      { text: 'Таинственная звёздная ночь, когда весь лес спит и наступает время секретов.', scores: { shadow: 2, wind: 1 } }
+    ]
+  },
+  {
+    text: 'В чём заключается твоя главная внутренняя сила?',
+    options: [
+      { text: 'Верность друзьям и готовность защищать племя до конца!', scores: { forest: 2, river: 1 } },
+      { text: 'Умение оставаться спокойным и рассудительным в любой беде.', scores: { river: 2, shadow: 1 } },
+      { text: 'Стремительная скорость реакции и непреодолимая любовь к свободе.', scores: { wind: 2, forest: 1 } },
+      { text: 'Хитрый стратегический ум и умение замечать самые мелкие детали.', scores: { shadow: 2, wind: 1 } }
+    ]
+  },
+  {
+    text: 'Твой друг застрял в глубокой яме, а поблизости бродит грозный барсук. Твой план?',
+    options: [
+      { text: 'Смело прыгну вперёд, чтобы отвлечь барсука силой и когтями!', scores: { forest: 2 } },
+      { text: 'Найду прочную лозу или ветку и помогу другу вскарабкаться без шума.', scores: { river: 2 } },
+      { text: 'Стрелой побегу в лагерь, чтобы привести опытных воителей.', scores: { wind: 2 } },
+      { text: 'Устрою хитрый шорох в стороне, чтобы увести барсука по ложному следу.', scores: { shadow: 2 } }
+    ]
+  },
+  {
+    text: 'Что, по-твоему, самое важное в хорошем предводителе племени?',
+    options: [
+      { text: 'Честь, отвага и благородное, любящее сердце.', scores: { forest: 2, wind: 1 } },
+      { text: 'Глубокая мудрость, справедливость и забота о мире.', scores: { river: 2, forest: 1 } },
+      { text: 'Вера в свободу каждого воина и быстрота решений.', scores: { wind: 2, shadow: 1 } },
+      { text: 'Осторожность, стратегический план и защита тайн племени.', scores: { shadow: 2, river: 1 } }
+    ]
+  }
+];
+
+const ZONE_QUESTS = {
+  forest: [
+    {
+      title: 'Затерянный малыш',
+      desc: 'Во время обхода лесной границы вы услышали жалобный писк. В кустах ежевики запутался крошечный котёнок из соседнего племени. Он замёрз и плачет.',
+      choices: [
+        {
+          text: 'Аккуратно вытащить его, согреть своим мехом и отнести к границе его племени.',
+          outcome: 'Вы проявили истинное благородство! Котёнок спасён, а патруль его племени горячо поблагодарил вас за доброту.'
+        },
+        {
+          text: 'Отнести его в свой лагерь, чтобы целительница осмотрела малыша и напоила тёплым молоком.',
+          outcome: 'Ваше племя гордится вашим добрым сердцем! Котёнок накормлен и сладко спит в детской под защитой воителей.'
+        }
+      ]
+    },
+    {
+      title: 'Нападение лисы',
+      desc: 'Над поляной детской кружит молодой глупый лисёнок, вынюхивая добычу. Он ещё небольшой, но может напугать котят.',
+      choices: [
+        {
+          text: 'Грозно взъерошить шерсть, зашипеть во весь голос и бесстрашно броситься вперёд!',
+          outcome: 'Ух ты, какой боевой клич! Лисёнок испугался вашей храбрости, поджал хвост и мигом убежал прочь из леса.'
+        },
+        {
+          text: 'Запутать его следы, швыряя шишки из укрытия, чтобы он запутался в колючих кустах.',
+          outcome: 'Умный тактический ход! Лисёнок застрял в терновнике, заскулил и попятился назад, поняв, что лесу грозит отпор.'
+        }
+      ]
+    },
+    {
+      title: 'Обвал на тропе',
+      desc: 'Ночная буря повалила огромный старый дуб, заблокировав проход к Поляне целебных трав. Вашей целительнице срочно нужен доступ туда.',
+      choices: [
+        {
+          text: 'Собрать патруль и дружно, плечом к плечу, расчистить завал лапами.',
+          outcome: 'Сплочённая работа творит чудеса! Общими усилиями вы освободили тропу, укрепив дружбу между воителями.'
+        },
+        {
+          text: 'Найти тайную тропинку через крутые скалы и показать её целительнице.',
+          outcome: 'Прекрасная наблюдательность! Теперь у племени есть безопасный секретный маршрут на случай опасностей.'
+        }
+      ]
+    }
+  ],
+  river: [
+    {
+      title: 'Сверкающая чешуя',
+      desc: 'В прозрачной заводи плывёт огромная серебряная форель. Если поймать её, всё племя будет пировать! Но вода очень быстрая и холодная.',
+      choices: [
+        {
+          text: 'Притаиться на камне, дождаться идеального момента и молниеносно выловить её лапой.',
+          outcome: 'Какое потрясающее терпение! Вы поймали самую большую рыбу сезона. В лагере все восхищаются вашим мастерством.'
+        },
+        {
+          text: 'Прыгнуть прямо в поток воды, используя силу лап, чтобы зажать рыбу у песчаного берега.',
+          outcome: 'Вы мокрый с головы до ног, но невероятно счастливый! Сильное течение не помешало вам добыть роскошную добычу.'
+        }
+      ]
+    },
+    {
+      title: 'Полёвка на островке',
+      desc: 'Маленькая пугливая полёвка оказалась заперта на крошечном островке посреди разлившейся реки. Вода прибывает каждую минуту!',
+      choices: [
+        {
+          text: 'Сплавать за сухой корягой и подтолкнуть её к островку, чтобы мышка залезла на неё.',
+          outcome: 'Умное и бережное спасение! Полёвка успешно доплыла до берега и благодарно пискнула перед тем, как скрыться в норке.'
+        },
+        {
+          text: 'Быстро доплыть до островка, бережно взять её за шкирку и переправить на сушу.',
+          outcome: 'Вы проявили настоящую отвагу речного спасателя. Жизнь даже самого маленького лесного жителя ценна для нас.'
+        }
+      ]
+    },
+    {
+      title: 'Секрет камышей',
+      desc: 'Исследуя камышовые заросли, вы обнаружили странное сверкающее ожерелье Двуногих, которое запуталось в водорослях у берега.',
+      choices: [
+        {
+          text: 'Осторожно вытащить его и закопать глубоко в землю, чтобы никто не поранился о странный предмет.',
+          outcome: 'Мудрое решение. Вещи Двуногих таят опасности, и вы уберегли любопытных котят от беды.'
+        },
+        {
+          text: 'Позвать друзей и украсить этой блестящей штукой вход в палатку старейшин.',
+          outcome: 'Старейшины в полном восторге! Их палатка теперь сияет на солнце, а они с радостью рассказывают вам новые сказки.'
+        }
+      ]
+    }
+  ],
+  wind: [
+    {
+      title: 'Погоня на ветру',
+      desc: 'Посреди открытой ветреной пустоши вы заметили шустрого дикого кролика. Он бежит со скоростью ветра! Сможете ли вы его перегнать?',
+      choices: [
+        {
+          text: 'Довериться силе своих лап, прижать уши к голове и помчаться во весь опор!',
+          outcome: 'Невероятная скорость! Вы летели над землёй словно птица и совершили самый красивый прыжок, поймав добычу!'
+        },
+        {
+          text: 'Притаиться в сухой ковыльной траве и устроить неожиданную засаду.',
+          outcome: 'Какая отличная маскировка! Кролик даже не понял, откуда появился ловкий воитель. Племя будет сыто!'
+        }
+      ]
+    },
+    {
+      title: 'Тень в облаках',
+      desc: 'Огромный ястреб парит высоко в небе, высматривая добычу на голой пустоши, где совсем нет деревьев, чтобы спрятаться.',
+      choices: [
+        {
+          text: 'Подать сигнал патрулю лечь на землю и слиться с золотистой сухой травой.',
+          outcome: 'Отличная маскировка! Хищник покружил над полем, ничего не заметил и улетел голодным обратно в горы.'
+        },
+        {
+          text: 'Быстро увести всех в тайные подземные туннели барсуков.',
+          outcome: 'Туннели Ветра спасли вас! Вы отлично знаете подземные ходы своей территории и уберегли патруль от опасности.'
+        }
+      ]
+    },
+    {
+      title: 'Заблудший ягнёнок',
+      desc: 'На священную территорию пустоши забрёл кудрявый глупый ягнёнок с фермы Двуногих. Он жалобно блеет и топчет целебные травы.',
+      choices: [
+        {
+          text: 'Дружно зашипеть и побежать вокруг него кругами, направляя обратно к забору.',
+          outcome: 'Успех! Перепуганный ягнёнок весело поскакал обратно к своему стаду. Вы спасли редкие лечебные травы пустоши.'
+        },
+        {
+          text: 'Спокойно подождать, пока пастушья собака Двуногих сама заберёт его.',
+          outcome: 'Мудрое терпение. Вы не стали тратить силы зря и безопасно понаблюдали за процессом из укрытия.'
+        }
+      ]
+    }
+  ],
+  shadow: [
+    {
+      title: 'Ночной шёпот',
+      desc: 'Во время ночного дежурства на болотах вы услышали подозрительный шорох за старой гнилой сосной. Кто-то крадётся к нашему лагерю!',
+      choices: [
+        {
+          text: 'Бесшумно слиться с ночной тенью и незаметно обойти незнакомца с тыла.',
+          outcome: 'Гениальный маневр! Это оказался всего лишь любопытный ёжик, искавший жуков, но вы показали мастерство маскировки!'
+        },
+        {
+          text: 'Резко выпрыгнуть из темноты с грозным шипением, чтобы напугать чужака!',
+          outcome: 'Ух, вы напугали бедного лесного хорька так, что он подпрыгнул на метр и скрылся в тумане со всех ног!'
+        }
+      ]
+    },
+    {
+      title: 'Светлячки на болоте',
+      desc: 'Маленький оруженосец боится темноты и не хочет идти на свою первую ночную тренировку. Вам нужно подбодрить его.',
+      choices: [
+        {
+          text: 'Собрать рой светящихся болотных светлячков в пустую тыкву и сделать красивый фонарик.',
+          outcome: 'Какая красота! Оруженосец заворожён волшебным светом светлячков и больше совсем не боится ночных тайн.'
+        },
+        {
+          text: 'Рассказать ему вдохновляющую историю о великих звёздных предках, охраняющих нас.',
+          outcome: 'Ваша история зажгла огонь смелости в его глазах! Оруженосец гордо поднял голову и смело пошёл в темноту.'
+        }
+      ]
+    },
+    {
+      title: 'Блестящая ловушка',
+      desc: 'Вы нашли странную железную банку Двуногих на краю болот. Из неё вкусно пахнет рыбой, но её острые края могут сильно поранить лапы.',
+      choices: [
+        {
+          text: 'Осторожно засыпать банку болотной тиной и листьями, сделав её безопасной для лесных обитателей.',
+          outcome: 'Отличная лесная забота! Вы спасли диких зверей от порезов и очистили сумрачную территорию.'
+        },
+        {
+          text: 'Аккуратно перевернуть банку палкой, чтобы вылить остатки еды на землю для лесных птиц.',
+          outcome: 'Птицы весело щебечут, лакомясь угощением, а вы уберегли лапы соплеменников от острых жестяных краёв.'
+        }
+      ]
+    }
+  ]
+};
+
+// ==========================================
+// STATE VARIABLES
+// ==========================================
+
+let player = {
+  name: "",
+  tribe: "",
+  xp: 0,
+  level: 1,
+  answers: []
+};
+
+let soundEnabled = true;
+let currentQuestionIdx = 0;
+let selectedZone = "forest";
+let activeQuest = null;
+
+// ==========================================
+// SAFE STORAGE WRAPPER
+// ==========================================
+const safeStorage = {
+  getItem(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      console.warn('localStorage is blocked or unavailable:', e);
+      return null;
+    }
+  },
+  setItem(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      console.warn('localStorage is blocked or unavailable:', e);
+    }
+  },
+  removeItem(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {
+      console.warn('localStorage is blocked or unavailable:', e);
+    }
+  }
+};
+
+// ==========================================
+// DOM ELEMENTS
+// ==========================================
+
+const screens = {
+  start: document.getElementById('start_screen'),
+  test: document.getElementById('test_screen'),
+  reveal: document.getElementById('reveal_screen'),
+  map: document.getElementById('map_screen'),
+  quest: document.getElementById('quest_screen'),
+  outcome: document.getElementById('outcome_screen')
+};
+
+// Start screen elements
+const playerNameInput = document.getElementById('player_name_input');
+const startJourneyBtn = document.getElementById('start_journey_btn');
+const savePanel = document.getElementById('save_panel');
+const registrationPanel = document.getElementById('registration_panel');
+const savePlayerName = document.getElementById('save_player_name');
+const savePlayerDetails = document.getElementById('save_player_details');
+const saveBadgeIcon = document.getElementById('save_badge_icon');
+const continueBtn = document.getElementById('continue_btn');
+const resetBtn = document.getElementById('reset_btn');
+
+// Sound toggle
+const soundToggleBtn = document.getElementById('sound_toggle_btn');
+
+// Test elements
+const testProgressText = document.getElementById('test_progress_text');
+const testProgressFill = document.getElementById('test_progress_fill');
+const questionText = document.getElementById('question_text');
+const testOptionsContainer = document.getElementById('test_options_container');
+
+// Reveal elements
+const revealTribeCard = document.getElementById('reveal_tribe_card');
+const revealTribeIconHolder = document.getElementById('reveal_tribe_icon_holder');
+const revealTribeName = document.getElementById('reveal_tribe_name');
+const revealTribeMotto = document.getElementById('reveal_tribe_motto');
+const revealTribeDesc = document.getElementById('reveal_tribe_desc');
+const revealTribeAbilities = document.getElementById('reveal_tribe_abilities');
+const enterCampBtn = document.getElementById('enter_camp_btn');
+const revealFooterNote = document.getElementById('reveal_footer_note');
+
+// Map elements
+const playerAvatarLetters = document.getElementById('player_avatar_letters');
+const widgetPlayerName = document.getElementById('widget_player_name');
+const widgetPlayerTribe = document.getElementById('widget_player_tribe');
+const widgetPlayerLevelText = document.getElementById('widget_player_level_text');
+const widgetLevelNum = document.getElementById('widget_level_num');
+const widgetXpText = document.getElementById('widget_xp_text');
+const widgetXpFill = document.getElementById('widget_xp_fill');
+const startQuestBtn = document.getElementById('start_quest_btn');
+
+// Map zone detail panel
+const infoZoneTitle = document.getElementById('info_zone_title');
+const infoZoneRelation = document.getElementById('info_zone_relation');
+const infoZoneDesc = document.getElementById('info_zone_desc');
+
+// Quest elements
+const activeQuestZoneTag = document.getElementById('active_quest_zone_tag');
+const activeQuestTitle = document.getElementById('active_quest_title');
+const activeQuestDesc = document.getElementById('active_quest_desc');
+const activeQuestChoicesContainer = document.getElementById('active_quest_choices_container');
+
+// Outcome elements
+const outcomeResultText = document.getElementById('outcome_result_text');
+const levelUpCongrats = document.getElementById('level_up_congrats');
+const levelUpDesc = document.getElementById('level_up_desc');
+const finishQuestBtn = document.getElementById('finish_quest_btn');
+
+// ==========================================
+// AUDIO SYNTHESIS
+// ==========================================
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+
+    if (type === 'click') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(600, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.1);
+    } else if (type === 'chime') {
+      const notes = [440, 554, 659, 880]; // A Major
+      notes.forEach((freq, index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.08);
+        gain.gain.setValueAtTime(0.1, ctx.currentTime + index * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + index * 0.08 + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + index * 0.08);
+        osc.stop(ctx.currentTime + index * 0.08 + 0.4);
+      });
+    } else if (type === 'success') {
+      const notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5
+      notes.forEach((freq, index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.1);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + index * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + index * 0.1 + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + index * 0.1);
+        osc.stop(ctx.currentTime + index * 0.1 + 0.3);
+      });
+    } else if (type === 'levelUp') {
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // Triumphant chime
+      notes.forEach((freq, index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + index * 0.12);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime + index * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + index * 0.12 + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + index * 0.12);
+        osc.stop(ctx.currentTime + index * 0.12 + 0.5);
+      });
+    }
+  } catch (e) {
+    console.warn('Audio synthesis failed to play:', e);
+  }
+}
+
+// ==========================================
+// GAME STATE PERSISTENCE
+// ==========================================
+
+function saveGame() {
+  safeStorage.setItem('warrior_cats_forest_player', JSON.stringify(player));
+}
+
+function loadGame() {
+  const savedData = safeStorage.getItem('warrior_cats_forest_player');
+  if (savedData) {
+    try {
+      const parsed = JSON.parse(savedData);
+      if (parsed.name && parsed.tribe) {
+        player = parsed;
+        return true;
+      }
+    } catch (err) {
+      console.error('Failed to load saved state:', err);
+    }
+  }
+  return false;
+}
+
+// ==========================================
+// NAVIGATION ENGINE
+// ==========================================
+
+function showScreen(screenId) {
+  Object.keys(screens).forEach(key => {
+    if (key === screenId) {
+      screens[key].classList.add('active');
+    } else {
+      screens[key].classList.remove('active');
+    }
+  });
+}
+
+// ==========================================
+// INTRO SCREEN CONTROLLERS
+// ==========================================
+
+function initApp() {
+  const hasSave = loadGame();
+  
+  if (hasSave) {
+    registrationPanel.classList.add('hidden');
+    savePanel.classList.remove('hidden');
+    
+    // Fill save info
+    savePlayerName.textContent = player.name;
+    const tribeInfo = TRIBES[player.tribe] || TRIBES.forest;
+    savePlayerDetails.textContent = `${tribeInfo.name.split(' (')[0]} • ${player.level} Уровень`;
+    saveBadgeIcon.innerHTML = tribeInfo.icon;
+    saveBadgeIcon.className = `save-badge ${tribeInfo.colorClass}`;
+    selectedZone = player.tribe;
+  } else {
+    registrationPanel.classList.remove('hidden');
+    savePanel.classList.add('hidden');
+  }
+
+  // Monitor character name input
+  playerNameInput.addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    startJourneyBtn.disabled = val.length === 0;
+  });
+
+  // Start registration journey
+  startJourneyBtn.addEventListener('click', () => {
+    playSound('click');
+    player.name = playerNameInput.value.trim();
+    player.xp = 0;
+    player.level = 1;
+    player.answers = [];
+    currentQuestionIdx = 0;
+    
+    showScreen('test');
+    renderQuestion();
+  });
+
+  // Continue save journey
+  continueBtn.addEventListener('click', () => {
+    playSound('chime');
+    updateMapWidgets();
+    showScreen('map');
+  });
+
+  // Reset progress journey
+  resetBtn.addEventListener('click', () => {
+    playSound('click');
+    if (confirm('Ты уверен, что хочешь стереть всю историю и начать заново?')) {
+      safeStorage.removeItem('warrior_cats_forest_player');
+      player = { name: "", tribe: "", xp: 0, level: 1, answers: [] };
+      playerNameInput.value = "";
+      startJourneyBtn.disabled = true;
+      registrationPanel.classList.remove('hidden');
+      savePanel.classList.add('hidden');
+    }
+  });
+
+  // Sound toggle button click
+  soundToggleBtn.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    if (soundEnabled) {
+      soundToggleBtn.classList.remove('opacity-60');
+      soundToggleBtn.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon-on"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      `;
+      playSound('click');
+    } else {
+      soundToggleBtn.classList.add('opacity-60');
+      soundToggleBtn.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon-off"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      `;
+    }
+  });
+}
+
+// ==========================================
+// TEST ENGINE
+// ==========================================
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQuestionIdx];
+  testProgressText.textContent = `${currentQuestionIdx + 1} из ${QUESTIONS.length}`;
+  testProgressFill.style.width = `${((currentQuestionIdx + 1) / QUESTIONS.length) * 100}%`;
+  questionText.textContent = q.text;
+
+  // Render options list
+  testOptionsContainer.innerHTML = '';
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `
+      <span class="option-badge">${String.fromCharCode(65 + idx)}</span>
+      <span>${opt.text}</span>
+    `;
+    btn.addEventListener('click', () => handleOptionChosen(idx));
+    testOptionsContainer.appendChild(btn);
+  });
+}
+
+function handleOptionChosen(idx) {
+  playSound('click');
+  player.answers.push(idx);
+
+  if (currentQuestionIdx + 1 < QUESTIONS.length) {
+    currentQuestionIdx++;
+    renderQuestion();
+  } else {
+    // End of test - determine tribe
+    determineTribe();
+  }
+}
+
+function determineTribe() {
+  const scores = { forest: 0, river: 0, wind: 0, shadow: 0 };
+  
+  QUESTIONS.forEach((q, qIdx) => {
+    const optionSelected = player.answers[qIdx];
+    const optionScores = q.options[optionSelected].scores;
+    Object.keys(optionScores).forEach(tribeKey => {
+      scores[tribeKey] = (scores[tribeKey] || 0) + optionScores[tribeKey];
+    });
+  });
+
+  let bestTribe = 'forest';
+  let maxScore = -1;
+  Object.keys(scores).forEach(tribeKey => {
+    if (scores[tribeKey] > maxScore) {
+      maxScore = scores[tribeKey];
+      bestTribe = tribeKey;
+    }
+  });
+
+  player.tribe = bestTribe;
+  player.xp = 0;
+  player.level = 1;
+  selectedZone = bestTribe;
+  saveGame();
+
+  // Load reveal details
+  renderRevealTribe();
+}
+
+// ==========================================
+// REVEAL CONTROLLER
+// ==========================================
+
+function renderRevealTribe() {
+  const tribe = TRIBES[player.tribe];
+  
+  // Set card visual theme gradient
+  revealTribeCard.className = `card reveal-card card-${player.tribe}`;
+  revealTribeIconHolder.innerHTML = tribe.icon;
+  revealTribeIconHolder.className = `reveal-icon-container ${tribe.colorClass}`;
+  
+  revealTribeName.textContent = tribe.name;
+  revealTribeMotto.textContent = `« ${tribe.motto} »`;
+  revealTribeDesc.textContent = tribe.description;
+  revealFooterNote.textContent = `${player.name}, предки благословили твою судьбу!`;
+
+  // Abilities
+  revealTribeAbilities.innerHTML = '';
+  tribe.abilities.forEach(ability => {
+    const span = document.createElement('span');
+    span.textContent = `🌟 ${ability}`;
+    revealTribeAbilities.appendChild(span);
+  });
+
+  playSound('chime');
+  showScreen('reveal');
+
+  // Map transition
+  enterCampBtn.onclick = () => {
+    playSound('click');
+    updateMapWidgets();
+    showScreen('map');
+  };
+}
+
+// ==========================================
+// MAP & WORLD CONTROLLER
+// ==========================================
+
+function updateMapWidgets() {
+  const tribeInfo = TRIBES[player.tribe];
+  
+  playerAvatarLetters.textContent = player.name.slice(0, 2).toUpperCase();
+  widgetPlayerName.textContent = player.name;
+  
+  widgetPlayerTribe.textContent = tribeInfo.name.split(' (')[0];
+  widgetPlayerTribe.className = `widget-tribe-badge ${tribeInfo.colorClass}`;
+  
+  widgetPlayerLevelText.textContent = `Уровень ${player.level}`;
+  widgetLevelNum.textContent = `${player.level} Ур.`;
+  widgetXpText.textContent = `${player.xp} / 3 XP до уровня`;
+  
+  // Progress bar fill
+  widgetXpFill.style.width = `${(player.xp / 3) * 100}%`;
+
+  // Update territory camp badges
+  Object.keys(TRIBES).forEach(key => {
+    const tag = document.getElementById(`camp_tag_${key}`);
+    if (key === player.tribe) {
+      tag.classList.remove('hidden');
+    } else {
+      tag.classList.add('hidden');
+    }
+  });
+
+  // Handle active territory click & styling
+  renderSelectedZoneInfo();
+}
+
+function renderSelectedZoneInfo() {
+  const zoneInfo = TRIBES[selectedZone];
+  const isHome = selectedZone === player.tribe;
+
+  // Grid border highlight active selection
+  Object.keys(TRIBES).forEach(key => {
+    const zoneBtn = document.getElementById(`zone_btn_${key}`);
+    if (key === selectedZone) {
+      zoneBtn.classList.add('active');
+    } else {
+      zoneBtn.classList.remove('active');
+    }
+  });
+
+  infoZoneTitle.textContent = zoneInfo.territoryName;
+  infoZoneRelation.textContent = isHome ? '(Твой родной дом)' : '(Чужая территория)';
+  infoZoneDesc.textContent = zoneInfo.territoryDesc;
+}
+
+// Set up Map click listeners
+Object.keys(TRIBES).forEach(key => {
+  const btn = document.getElementById(`zone_btn_${key}`);
+  btn.addEventListener('click', () => {
+    playSound('click');
+    selectedZone = key;
+    renderSelectedZoneInfo();
+  });
+});
+
+// Start Quest dispatch
+startQuestBtn.addEventListener('click', () => {
+  playSound('click');
+  const quests = ZONE_QUESTS[selectedZone];
+  activeQuest = quests[Math.floor(Math.random() * quests.length)];
+  renderQuestView();
+});
+
+// ==========================================
+// QUEST CONTROLLER
+// ==========================================
+
+function renderQuestView() {
+  const zoneInfo = TRIBES[selectedZone];
+  activeQuestZoneTag.textContent = `ПАТРУЛИРОВАНИЕ: ${zoneInfo.territoryName.toUpperCase()}`;
+  activeQuestTitle.textContent = activeQuest.title;
+  activeQuestDesc.textContent = activeQuest.desc;
+
+  // Options
+  activeQuestChoicesContainer.innerHTML = '';
+  activeQuest.choices.forEach((choice, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `
+      <span>${choice.text}</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    `;
+    btn.addEventListener('click', () => handleQuestChoice(choice, idx));
+    activeQuestChoicesContainer.appendChild(btn);
+  });
+
+  showScreen('quest');
+}
+
+function handleQuestChoice(choice, idx) {
+  outcomeResultText.textContent = choice.outcome;
+  
+  // XP mechanics
+  let newXp = player.xp + 1;
+  let newLevel = player.level;
+  let didLevelUp = false;
+
+  if (newXp >= 3) {
+    newXp = 0;
+    newLevel += 1;
+    didLevelUp = true;
+  }
+
+  player.xp = newXp;
+  player.level = newLevel;
+  saveGame();
+
+  if (didLevelUp) {
+    levelUpCongrats.classList.remove('hidden');
+    levelUpDesc.textContent = `Твоя мудрость и сила выросли! Теперь ты воитель ${player.level} уровня!`;
+    playSound('levelUp');
+  } else {
+    levelUpCongrats.classList.add('hidden');
+    playSound('success');
+  }
+
+  showScreen('outcome');
+}
+
+finishQuestBtn.addEventListener('click', () => {
+  playSound('click');
+  activeQuest = null;
+  updateMapWidgets();
+  showScreen('map');
+});
+
+// ==========================================
+// START THE GAME ENGINE
+// ==========================================
+document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

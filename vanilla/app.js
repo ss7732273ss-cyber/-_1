@@ -277,8 +277,33 @@ const ZONE_QUESTS = {
 };
 
 // ==========================================
-// STATE VARIABLES
+// STATE VARIABLES & STORAGE WRAPPER
 // ==========================================
+
+const safeStorage = {
+  getItem(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      console.warn('localStorage is blocked or unavailable:', e);
+      return null;
+    }
+  },
+  setItem(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      console.warn('localStorage is blocked or unavailable:', e);
+    }
+  },
+  removeItem(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (e) {
+      console.warn('localStorage is blocked or unavailable:', e);
+    }
+  }
+};
 
 let player = {
   name: "",
@@ -439,11 +464,11 @@ function playSound(type) {
 // ==========================================
 
 function saveGame() {
-  localStorage.setItem('warrior_cats_forest_player', JSON.stringify(player));
+  safeStorage.setItem('warrior_cats_forest_player', JSON.stringify(player));
 }
 
 function loadGame() {
-  const savedData = localStorage.getItem('warrior_cats_forest_player');
+  const savedData = safeStorage.getItem('warrior_cats_forest_player');
   if (savedData) {
     try {
       const parsed = JSON.parse(savedData);
@@ -525,7 +550,7 @@ function initApp() {
   resetBtn.addEventListener('click', () => {
     playSound('click');
     if (confirm('Ты уверен, что хочешь стереть всю историю и начать заново?')) {
-      localStorage.removeItem('warrior_cats_forest_player');
+      safeStorage.removeItem('warrior_cats_forest_player');
       player = { name: "", tribe: "", xp: 0, level: 1, answers: [] };
       playerNameInput.value = "";
       startJourneyBtn.disabled = true;
