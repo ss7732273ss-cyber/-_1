@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лес Племён Котов — Приключение</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Kelly+Slab&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container" id="game_container">
+    
+    <!-- HEADER BAR -->
+    <header class="game-header">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sparkles-icon"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+        <span class="logo-text">ЛЕС ПЛЕМЕН</span>
+      </div>
+      <button class="sound-btn" id="sound_toggle_btn" title="Включить/выключить звук">
+        <!-- Sound On Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon-on"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </button>
+    </header>
+
+    <!-- VIEWPORT FOR SCREENS -->
+    <main class="screen-viewport" id="screen_viewport">
+
+      <!-- 1. START SCREEN -->
+      <section class="screen active" id="start_screen">
+        <div class="intro-group animate-float">
+          <div class="avatar-holder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5" class="compass-icon"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <h1 class="main-title font-display">ЛЕС ПЛЕМЁН КОТОВ</h1>
+          <p class="subtitle">Приключение ждёт тебя!</p>
+        </div>
+
+        <div class="card bg-glass">
+          <p class="description-text">
+            Готов ли ты оставить жизнь обычного домашнего питомца и стать настоящим Лесным Воителем? Пройди тест личности, обрети своё племя и начни исследовать дикие земли!
+          </p>
+
+          <!-- Continued Game Panel (Hidden by default, shown via JS if save exists) -->
+          <div class="save-panel hidden" id="save_panel">
+            <p class="panel-tag">ТВОЯ ЛЕСНАЯ ИСТОРИЯ:</p>
+            <div class="save-profile">
+              <div class="save-badge" id="save_badge_icon"></div>
+              <div class="save-text">
+                <h4 id="save_player_name">Огнегрив</h4>
+                <p id="save_player_details">Грозовое Племя • 1 Уровень</p>
+              </div>
+            </div>
+            <div class="panel-buttons">
+              <button class="btn btn-amber py-sm" id="continue_btn">Продолжить путь</button>
+              <button class="btn btn-red-outline py-sm" id="reset_btn">Заново</button>
+            </div>
+          </div>
+
+          <!-- Name Registration Panel (Shown if no save exists) -->
+          <div class="registration-panel" id="registration_panel">
+            <label class="input-label">ИМЯ ТВОЕГО КОТА:</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="user-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" id="player_name_input" maxlength="15" placeholder="Например: Огнегрив...">
+            </div>
+            <button class="btn btn-amber w-full" id="start_journey_btn" disabled>Начать путь</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PERSONALITY TEST SCREEN -->
+      <section class="screen" id="test_screen">
+        <div class="progress-bar-header">
+          <span class="progress-title">ТЕСТ ЛИЧНОСТИ</span>
+          <span class="progress-fraction" id="test_progress_text">1 из 5</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="test_progress_fill" style="width: 20%;"></div>
+        </div>
+
+        <div class="card bg-glass question-card">
+          <h2 class="question-text text-center" id="question_text">Вопрос загружается...</h2>
+        </div>
+
+        <div class="options-list" id="test_options_container">
+          <!-- Options injected dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- 3. TRIBE REVEAL SCREEN -->
+      <section class="screen" id="reveal_screen">
+        <div class="reveal-header">
+          <p class="reveal-tag">ЗВЁЗДНОЕ ПРЕДСКАЗАНИЕ СБЫЛОСЬ!</p>
+          <h1 class="reveal-title">Твоё истинное племя:</h1>
+        </div>
+
+        <div class="card reveal-card border-glow" id="reveal_tribe_card">
+          <div class="reveal-icon-container" id="reveal_tribe_icon_holder">
+            <!-- Icon injected by JS -->
+          </div>
+          <h2 class="tribe-title font-display uppercase" id="reveal_tribe_name">Грозовое племя</h2>
+          <p class="tribe-motto italic" id="reveal_tribe_motto">« Сила, честь, защита »</p>
+          <p class="tribe-description" id="reveal_tribe_desc">Описание племени...</p>
+
+          <div class="traits-section">
+            <p class="traits-title">УНИКАЛЬНЫЕ ТАЛАНТЫ ВОИНА:</p>
+            <div class="traits-list" id="reveal_tribe_abilities">
+              <!-- Abilities injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn btn-amber w-full" id="enter_camp_btn">Войти в лагерь племени</button>
+          <p class="footer-note" id="reveal_footer_note">Предки благословили твой выбор!</p>
+        </div>
+      </section>
+
+      <!-- 4. WORLD MAP SCREEN -->
+      <section class="screen" id="map_screen">
+        <!-- Player Stats Widget -->
+        <div class="card bg-glass stats-widget">
+          <div class="stats-header">
+            <div class="stats-profile">
+              <div class="stats-avatar" id="player_avatar_letters">ОГ</div>
+              <div class="stats-identity">
+                <h3 id="widget_player_name">Огнегрив</h3>
+                <div class="widget-row">
+                  <span class="widget-tribe-badge" id="widget_player_tribe">Грозовое Племя</span>
+                  <span class="widget-level-text" id="widget_player_level_text">Уровень 1</span>
+                </div>
+              </div>
+            </div>
+            <div class="stats-level-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" class="award-icon"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              <span id="widget_level_num">1 Ур.</span>
+            </div>
+          </div>
+
+          <!-- XP bar -->
+          <div class="xp-bar-group">
+            <div class="xp-info">
+              <span>Опыт воителя:</span>
+              <span id="widget_xp_text" class="amber-highlight">0 / 3 XP до уровня</span>
+            </div>
+            <div class="xp-track">
+              <div class="xp-fill" id="widget_xp_fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-header">
+          <h2>Карта Лесных Земель</h2>
+          <p>Выбери территорию для патрулирования и квестов</p>
+        </div>
+
+        <!-- 4 Grid Territories -->
+        <div class="map-grid" id="map_grid">
+          <button class="map-zone" id="zone_btn_forest" data-zone="forest">
+            <div class="zone-icon-box text-emerald">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Грозовой Лес</h4>
+              <p class="zone-subtitle">Грозовое Племя</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_forest">Твой дом</span>
+          </button>
+
+          <button class="map-zone" id="zone_btn_river" data-zone="river">
+            <div class="zone-icon-box text-cyan">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Речная Долина</h4>
+              <p class="zone-subtitle">Речное Племя</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_river">Твой дом</span>
+          </button>
+
+          <button class="map-zone" id="zone_btn_wind" data-zone="wind">
+            <div class="zone-icon-box text-amber">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 12.3A3.5 3.5 0 1 0 18 9H2"/><path d="M10.8 4.6A1.5 1.5 0 1 0 11 3H2"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Ветреная Пустошь</h4>
+              <p class="zone-subtitle">Племя Ветра</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_wind">Твой дом</span>
+          </button>
+
+          <button class="map-zone" id="zone_btn_shadow" data-zone="shadow">
+            <div class="zone-icon-box text-purple">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <div class="zone-labels">
+              <h4 class="zone-title">Тенистые Топи</h4>
+              <p class="zone-subtitle">Племя Теней</p>
+            </div>
+            <span class="camp-tag hidden" id="camp_tag_shadow">Твой дом</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Selected Zone Detail Panel -->
+        <div class="card bg-glass zone-info-panel" id="zone_info_panel">
+          <div class="zone-info-header">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" class="map-pin-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <h3 id="info_zone_title">Грозовой Лес</h3>
+            <span class="info-zone-tag" id="info_zone_relation">(Твой родной дом)</span>
+          </div>
+          <p class="info-zone-desc" id="info_zone_desc">Описание выбранной территории...</p>
+          <button class="btn btn-amber w-full" id="start_quest_btn">Отправиться на квест (+1 XP)</button>
+        </div>
+      </section>
+
+      <!-- 5. QUEST ACTIVE SCREEN -->
+      <section class="screen" id="quest_screen">
+        <div class="quest-header">
+          <span class="quest-tag" id="active_quest_zone_tag">ПАТРУЛИРОВАНИЕ: ГРОЗОВОЙ ЛЕС</span>
+          <h1 class="quest-title mt-sm" id="active_quest_title">Затерянный котёнок</h1>
+        </div>
+
+        <div class="card bg-glass-deep quest-card-desc">
+          <p id="active_quest_desc">Описание квеста и ситуации...</p>
+        </div>
+
+        <div class="choices-block">
+          <p class="choices-title">КАКОЕ РЕШЕНИЕ ТЫ ПРИМЕШЬ?</p>
+          <div class="choices-list" id="active_quest_choices_container">
+            <!-- Choice buttons injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. QUEST OUTCOME SCREEN -->
+      <section class="screen" id="outcome_screen">
+        <div class="outcome-icon-box animate-float">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" class="check-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+
+        <div class="outcome-header">
+          <p class="outcome-tag">КВЕСТ УСПЕШНО ЗАВЕРШЁН!</p>
+          <h2>Результат патрулирования</h2>
+        </div>
+
+        <div class="card bg-glass outcome-card-content">
+          <p id="outcome_result_text">Вы спасли лесных обитателей...</p>
+          <div class="reward-box">
+            <span class="reward-label">Награда:</span>
+            <span class="reward-pill">✨ +1 XP</span>
+          </div>
+        </div>
+
+        <!-- Level Up congratulations (Hidden by default, shown via JS) -->
+        <div class="card level-up-badge hidden" id="level_up_congrats">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" class="sparkles-icon-big"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+          <h3>НОВЫЙ УРОВЕНЬ ВОИТЕЛЯ!</h3>
+          <p id="level_up_desc">Твоя мудрость и сила выросли! Теперь ты воитель 2 уровня!</p>
+        </div>
+
+        <button class="btn btn-emerald w-full" id="finish_quest_btn">Вернуться к карте лесов</button>
+      </section>
+
+    </main>
+
+    <!-- FOOTER SIGNATURE -->
+    <footer class="game-footer" id="game_footer">
+      <span>Сделано с любовью</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2" class="heart-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>для юных Воителей</span>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

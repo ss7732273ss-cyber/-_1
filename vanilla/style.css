@@ -1,0 +1,1165 @@
+/* ==========================================
+   VARIABLES & DESIGN SYSTEM
+   ========================================== */
+:root {
+  --font-sans: "Comfortaa", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Kelly Slab", cursive, Georgia, serif;
+  
+  --bg-color: #050d06;
+  --bg-gradient: radial-gradient(circle at center, #0a1b0d 0%, #030804 100%);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  
+  --amber: #f59e0b;
+  --amber-hover: #d97706;
+  --amber-glow: rgba(245, 158, 11, 0.4);
+  
+  --emerald: #10b981;
+  --emerald-bg: rgba(16, 185, 129, 0.1);
+  --cyan: #06b6d4;
+  --purple: #8b5cf6;
+  
+  --border-color: rgba(16, 185, 129, 0.15);
+  --card-bg: rgba(10, 27, 13, 0.6);
+  --card-bg-deep: rgba(6, 18, 9, 0.85);
+}
+
+/* ==========================================
+   RESET & GLOBAL LAYOUT
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030804;
+}
+::-webkit-scrollbar-thumb {
+  background: #103417;
+  border-radius: 3px;
+}
+
+/* ==========================================
+   CONTAINER & LAYOUT
+   ========================================== */
+.game-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-height: 700px) {
+  .game-container {
+    min-height: 85vh;
+    border-radius: 24px;
+    border: 1px solid rgba(16, 185, 129, 0.1);
+    background-color: rgba(5, 13, 6, 0.8);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    margin: 40px 0;
+  }
+}
+
+/* ==========================================
+   HEADER & FOOTER
+   ========================================== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-b: 1px solid rgba(16, 185, 129, 0.15);
+  margin-bottom: 20px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sparkles-icon {
+  width: 20px;
+  height: 20px;
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: 0.1rem;
+  color: #fef08a;
+}
+
+.sound-btn {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: var(--amber);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.sound-btn:hover {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: var(--amber);
+}
+
+.sound-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.game-footer {
+  text-align: center;
+  font-size: 0.7rem;
+  color: #4b5c4d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(16, 185, 129, 0.08);
+}
+
+.heart-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ==========================================
+   SCREENS (Viewport Management)
+   ========================================== */
+.screen-viewport {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ==========================================
+   TYPOGRAPHY & UTILITIES
+   ========================================== */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.amber-highlight {
+  color: var(--amber);
+  font-weight: bold;
+}
+
+/* Colors for map tags and badges */
+.text-emerald { color: var(--emerald); }
+.text-cyan { color: var(--cyan); }
+.text-amber { color: var(--amber); }
+.text-purple { color: var(--purple); }
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+.btn {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #0c0a09;
+}
+
+.btn-amber:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(245, 158, 11, 0.25);
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+.btn-amber:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-amber:disabled {
+  background: rgba(16, 30, 19, 0.6);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  color: rgba(16, 185, 129, 0.25);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+  color: #06150b;
+}
+
+.btn-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(16, 185, 129, 0.25);
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+}
+
+.btn-red-outline {
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+
+.btn-red-outline:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+}
+
+.py-sm {
+  padding: 10px 16px;
+  font-size: 0.8rem;
+}
+
+/* ==========================================
+   CARDS & CONTAINERS
+   ========================================== */
+.card {
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.bg-glass {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bg-glass-deep {
+  background-color: var(--card-bg-deep);
+  backdrop-filter: blur(12px);
+}
+
+.description-text {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+/* ==========================================
+   1. START SCREEN ELEMENTS
+   ========================================== */
+.intro-group {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.avatar-holder {
+  display: inline-flex;
+  padding: 14px;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.compass-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.main-title {
+  font-size: 2rem;
+  color: #fef08a;
+  letter-spacing: 0.05rem;
+}
+
+.subtitle {
+  color: var(--emerald);
+  font-weight: bold;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+/* Registration Form */
+.registration-panel, .save-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: var(--emerald);
+  letter-spacing: 0.1em;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #105a22;
+  display: flex;
+  align-items: center;
+}
+
+.user-icon {
+  width: 20px;
+  height: 20px;
+}
+
+#player_name_input {
+  width: 100%;
+  background-color: rgba(6, 18, 9, 0.65);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 12px;
+  padding: 14px 14px 14px 44px;
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: bold;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#player_name_input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.15);
+}
+
+/* Save Game Panel */
+.save-panel {
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: left;
+}
+
+.panel-tag {
+  font-size: 0.65rem;
+  color: var(--amber);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.save-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.save-badge {
+  background: rgba(16, 185, 129, 0.15);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fbbf24;
+}
+
+.save-badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.save-text h4 {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #fef08a;
+}
+
+.save-text p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.panel-buttons {
+  display: grid;
+  grid-template-cols: 2.5fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* ==========================================
+   2. PERSONALITY TEST SCREEN ELEMENTS
+   ========================================== */
+.progress-bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: var(--emerald);
+  letter-spacing: 0.08em;
+}
+
+.progress-fraction {
+  color: var(--amber);
+  background-color: rgba(245, 158, 11, 0.1);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: monospace;
+}
+
+.progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(6, 18, 9, 0.6);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald) 0%, var(--amber) 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.question-card {
+  min-height: 110px;
+  display: flex;
+  align-items: center;
+}
+
+.question-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #fef08a;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  background-color: rgba(10, 27, 13, 0.45);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #e2e8f0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+  background-color: rgba(245, 158, 11, 0.08);
+  border-color: var(--amber);
+}
+
+.option-btn:active {
+  transform: scale(0.99);
+}
+
+.option-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(16, 35, 20, 0.5);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-weight: bold;
+  font-size: 0.75rem;
+  color: var(--amber);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.option-btn:hover .option-badge {
+  border-color: var(--amber);
+  background: rgba(245, 158, 11, 0.2);
+}
+
+/* ==========================================
+   3. REVEAL SCREEN ELEMENTS
+   ========================================== */
+.reveal-header {
+  text-align: center;
+}
+
+.reveal-tag {
+  font-size: 0.65rem;
+  color: var(--amber);
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+.reveal-title {
+  font-size: 1.2rem;
+  color: #cbd5e1;
+}
+
+.reveal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 20px;
+  gap: 12px;
+  background-position: bottom right;
+  background-repeat: no-repeat;
+}
+
+.reveal-icon-container {
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+
+.reveal-icon-container svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+}
+
+.border-glow {
+  box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.25);
+}
+
+.tribe-title {
+  font-size: 1.4rem;
+  color: #fff;
+  letter-spacing: 0.05rem;
+}
+
+.tribe-motto {
+  font-size: 0.75rem;
+  color: #fde047;
+  letter-spacing: 0.05em;
+  margin-top: -6px;
+}
+
+.tribe-description {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  margin-top: 6px;
+}
+
+.traits-section {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 14px;
+  margin-top: 6px;
+}
+
+.traits-title {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: #fef08a;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.traits-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.traits-list span {
+  font-size: 0.7rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.footer-note {
+  font-size: 0.65rem;
+  color: #556c58;
+  margin-top: 6px;
+}
+
+/* Faction Card gradients & styles */
+.card-forest {
+  background: linear-gradient(180deg, rgba(6, 40, 19, 0.7) 0%, rgba(3, 16, 8, 0.9) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--emerald);
+  box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.25);
+}
+
+.card-river {
+  background: linear-gradient(180deg, rgba(8, 38, 45, 0.7) 0%, rgba(4, 15, 18, 0.9) 100%);
+  border-color: rgba(6, 182, 212, 0.3);
+  color: var(--cyan);
+  box-shadow: 0 10px 30px -5px rgba(6, 182, 212, 0.25);
+}
+
+.card-wind {
+  background: linear-gradient(180deg, rgba(45, 32, 8, 0.7) 0%, rgba(18, 13, 4, 0.9) 100%);
+  border-color: rgba(245, 158, 11, 0.3);
+  color: var(--amber);
+  box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.25);
+}
+
+.card-shadow {
+  background: linear-gradient(180deg, rgba(30, 16, 48, 0.7) 0%, rgba(12, 6, 20, 0.9) 100%);
+  border-color: rgba(139, 92, 246, 0.3);
+  color: var(--purple);
+  box-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.25);
+}
+
+/* ==========================================
+   4. WORLD MAP SCREEN ELEMENTS
+   ========================================== */
+.stats-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stats-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--amber);
+  font-weight: bold;
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stats-identity h3 {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.widget-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.widget-tribe-badge {
+  font-size: 0.55rem;
+  font-weight: bold;
+  background-color: rgba(0,0,0,0.3);
+  border: 1px solid currentColor;
+  padding: 1px 4px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.widget-level-text {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+}
+
+.stats-level-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats-level-badge span {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fef08a;
+}
+
+.award-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.xp-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.xp-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.55rem;
+  color: var(--text-muted);
+}
+
+.xp-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 3px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  background-color: var(--amber);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* Map Header */
+.map-header {
+  text-align: center;
+}
+
+.map-header h2 {
+  font-size: 0.95rem;
+  color: #fef08a;
+}
+
+.map-header p {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Map grid of DIVs */
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.map-zone {
+  position: relative;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  background-color: rgba(10, 27, 13, 0.35);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 94px;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.map-zone:hover {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.map-zone.active {
+  border-color: var(--amber);
+  background-color: rgba(245, 158, 11, 0.06);
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.06);
+}
+
+.zone-icon-box {
+  background-color: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.zone-icon-box svg {
+  width: 14px;
+  height: 14px;
+}
+
+.zone-labels {
+  margin-top: 8px;
+  z-index: 2;
+}
+
+.zone-title {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.zone-subtitle {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.camp-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.5rem;
+  background-color: var(--emerald);
+  color: #06150b;
+  font-weight: bold;
+  padding: 1px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Zone Info Panel Details */
+.zone-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  margin-top: 4px;
+}
+
+.zone-info-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-pin-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--amber);
+}
+
+.zone-info-header h3 {
+  font-size: 0.85rem;
+  color: #fef08a;
+  font-weight: bold;
+}
+
+.info-zone-tag {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.info-zone-desc {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+/* ==========================================
+   5. QUEST ACTIVE SCREEN ELEMENTS
+   ========================================== */
+.quest-header {
+  text-align: center;
+}
+
+.quest-tag {
+  font-size: 0.6rem;
+  font-weight: bold;
+  color: var(--emerald);
+  letter-spacing: 0.1em;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.mt-sm {
+  margin-top: 8px;
+}
+
+.quest-title {
+  font-size: 1.15rem;
+  color: #fef08a;
+}
+
+.quest-card-desc {
+  padding: 16px;
+}
+
+.quest-card-desc p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.choices-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choices-title {
+  font-size: 0.65rem;
+  font-weight: bold;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+
+.choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-btn {
+  background-color: rgba(10, 27, 13, 0.45);
+  border: 1px solid rgba(16, 185, 129, 0.18);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.choice-btn:hover {
+  background-color: rgba(245, 158, 11, 0.06);
+  border-color: var(--amber);
+}
+
+.choice-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   6. QUEST OUTCOME SCREEN ELEMENTS
+   ========================================== */
+.outcome-icon-box {
+  width: 58px;
+  height: 58px;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.check-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.outcome-header {
+  text-align: center;
+}
+
+.outcome-tag {
+  font-size: 0.6rem;
+  color: var(--emerald);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+}
+
+.outcome-header h2 {
+  font-size: 1.1rem;
+  color: #fef08a;
+  margin-top: 4px;
+}
+
+.outcome-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.outcome-card-content p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.reward-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.reward-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.reward-pill {
+  background-color: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+/* Level Up Badge inside outcomes */
+.level-up-badge {
+  background: linear-gradient(135deg, rgba(45, 32, 8, 0.6) 0%, rgba(18, 13, 4, 0.85) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.1);
+}
+
+.sparkles-icon-big {
+  width: 28px;
+  height: 28px;
+  color: #fbbf24;
+  animation: pulse-glow 1.5s infinite ease-in-out;
+}
+
+.level-up-badge h3 {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #fbbf24;
+  letter-spacing: 0.05em;
+}
+
+.level-up-badge p {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4)); }
+}

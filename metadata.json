@@ -1,0 +1,6 @@
+{
+  "name": "Лес Племён Котов",
+  "description": "Интерактивная приключенческая мини-игра в стиле Котов-Воителей для детей 10 лет.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
